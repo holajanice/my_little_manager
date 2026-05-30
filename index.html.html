@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>理財小管家</title>
+    <!-- Tailwind CSS & FontAwesome -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- PWA Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="manifest.json">
@@ -18,11 +20,18 @@
                 extend: {
                     colors: {
                         forest: {
-                            50: '#f7f9f6',
-                            100: '#eef3ed',
-                            200: '#dbe7da',
+                            50: '#f4f8f4',
+                            100: '#e6efe5',
+                            200: '#cce0cb',
+                            300: '#add2aa',
                             600: '#466d4d',
                             700: '#38573d',
+                        },
+                        appleGreen: {
+                            50: '#f7fdf6',
+                            100: '#edfaea',
+                            200: '#d6f5cf',
+                            300: '#b4ebaa'
                         },
                         clay: '#a88c6f',
                         warm: '#fbf9f4'
@@ -33,14 +42,22 @@
     </script>
     <style>
         [x-cloak] { display: none !important; }
-        /* 可愛手繪感不規則圓角 */
+        /* 可愛手繪感不規則圓角與邊框 */
         .hand-drawn-card {
             border-radius: 24px 16px 28px 20px;
-            border: 2px solid #dbe7da;
+            border: 2px solid #cce0cb;
         }
         .hand-drawn-input {
             border-radius: 12px 16px 10px 14px;
         }
+        /* 工具頁細項彩色手繪框架 */
+        .frame-daily { border: 2.5px solid #fcd34d; border-radius: 16px; }
+        .frame-monthly { border: 2.5px solid #93c5fd; border-radius: 16px; }
+        .frame-quarterly { border: 2.5px solid #6ee7b7; border-radius: 16px; }
+        .frame-yearly { border: 2.5px solid #c084fc; border-radius: 16px; }
+        .frame-planning { border: 2.5px solid #34d399; border-radius: 16px; }
+        .frame-summary { border: 2.5px solid #a88c6f; border-radius: 16px; }
+
         @media print {
             .no-print { display: none !important; }
             .print-full { width: 100% !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
@@ -49,6 +66,7 @@
 </head>
 <body class="bg-forest-50 text-stone-700 min-h-screen font-sans antialiased text-base md:text-lg" x-data="financeApp()" x-init="initApp()">
 
+    <!-- 密碼鎖遮罩層 -->
     <div x-show="isLocked" x-cloak class="fixed inset-0 bg-forest-700 bg-opacity-95 z-50 flex flex-col items-center justify-center p-4">
         <div class="bg-warm p-8 text-center border-4 border-forest-200 max-w-md w-full hand-drawn-card shadow-lg">
             <svg class="w-20 h-20 mx-auto mb-4" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -66,6 +84,7 @@
         </div>
     </div>
 
+    <!-- 頂部導航 -->
     <header class="bg-warm border-b-2 border-forest-100 py-4 px-6 no-print">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-2">
@@ -86,80 +105,101 @@
         </div>
     </header>
 
+    <!-- 主內容區 -->
     <main class="max-w-6xl mx-auto p-4 md:p-6">
         
+        <!-- ==================== Dashboard 首頁 (卡片 5 與卡片 6 位置互換) ==================== -->
         <div x-show="currentTab === 'dashboard'" class="no-print">
             
-            <div class="mb-6 p-4 bg-emerald-50 rounded-2xl border-2 border-dashed border-forest-200 flex items-center space-x-3">
+            <div class="mb-6 p-4 bg-appleGreen-100 rounded-2xl border-2 border-dashed border-forest-300 flex items-center space-x-3">
                 <span class="text-2xl">🐾</span>
-                <p class="text-stone-600 text-sm md:text-base font-medium">今天又是記錄生活的一天，點擊下方小卡片就可以開始記帳囉！</p>
+                <p class="text-stone-600 text-sm md:text-base font-medium">歡迎來到你的大自然理財空間！點擊下方漂亮的淺蘋果綠卡片開始記錄或規劃吧！</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div @click="currentTab = 'daily'" class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition cursor-pointer flex flex-col justify-between group hand-drawn-card">
+                <!-- 卡片 1：日常 -->
+                <div @click="currentTab = 'daily'" class="bg-appleGreen-100 p-6 rounded-2xl shadow-sm border-2 border-forest-200 hover:bg-appleGreen-200 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between group hand-drawn-card">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl">🍛</div>
-                        <span class="text-xs text-stone-400 font-mono">DAILY</span>
+                        <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl shadow-sm">🍛</div>
+                        <span class="text-xs text-stone-400 font-mono font-bold">DAILY</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-600 transition">每天日常開支</h3>
-                        <p class="text-stone-400 text-sm mb-4">衣食住行日常細碎</p>
-                        <div class="text-2xl font-bold text-stone-700 font-mono">$ <span x-text="calcDailyTotal()">0</span></div>
+                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-700 transition">每天日常開支</h3>
+                        <p class="text-stone-500 text-sm mb-4">衣食住行日常細碎</p>
+                        <div class="text-2xl font-bold text-forest-700 font-mono">$ <span x-text="calcDailyTotal()">0</span></div>
                     </div>
                 </div>
 
-                <div @click="currentTab = 'monthly'" class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition cursor-pointer flex flex-col justify-between group hand-drawn-card">
+                <!-- 卡片 2：月度 -->
+                <div @click="currentTab = 'monthly'" class="bg-appleGreen-100 p-6 rounded-2xl shadow-sm border-2 border-forest-200 hover:bg-appleGreen-200 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between group hand-drawn-card">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center text-xl">🏠</div>
-                        <span class="text-xs text-stone-400 font-mono">MONTHLY</span>
+                        <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center text-xl shadow-sm">🏠</div>
+                        <span class="text-xs text-stone-400 font-mono font-bold">MONTHLY</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-600 transition">月度固定支出</h3>
-                        <p class="text-stone-400 text-sm mb-4">家居月費、月租、家用</p>
-                        <div class="text-2xl font-bold text-stone-700 font-mono">$ <span x-text="calcMonthlyTotal()">0</span></div>
+                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-700 transition">月度固定支出</h3>
+                        <p class="text-stone-500 text-sm mb-4">家居月費、月租、家用</p>
+                        <div class="text-2xl font-bold text-forest-700 font-mono">$ <span x-text="calcMonthlyTotal()">0</span></div>
                     </div>
                 </div>
 
-                <div @click="currentTab = 'quarterly'" class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition cursor-pointer flex flex-col justify-between group hand-drawn-card">
+                <!-- 卡片 3：季度 -->
+                <div @click="currentTab = 'quarterly'" class="bg-appleGreen-100 p-6 rounded-2xl shadow-sm border-2 border-forest-200 hover:bg-appleGreen-200 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between group hand-drawn-card">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl">⚡</div>
-                        <span class="text-xs text-stone-400 font-mono">QUARTERLY</span>
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl shadow-sm">⚡</div>
+                        <span class="text-xs text-stone-400 font-mono font-bold">QUARTERLY</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-600 transition">季度週期開支</h3>
-                        <p class="text-stone-400 text-sm mb-4">水電煤氣、季度賬單</p>
-                        <div class="text-2xl font-bold text-stone-700 font-mono">$ <span x-text="calcQuarterlyTotal()">0</span></div>
+                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-700 transition">季度週期開支</h3>
+                        <p class="text-stone-500 text-sm mb-4">水電煤氣、季度賬單</p>
+                        <div class="text-2xl font-bold text-forest-700 font-mono">$ <span x-text="calcQuarterlyTotal()">0</span></div>
                     </div>
                 </div>
 
-                <div @click="currentTab = 'yearly'" class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition cursor-pointer flex flex-col justify-between group hand-drawn-card">
+                <!-- 卡片 4：年度 -->
+                <div @click="currentTab = 'yearly'" class="bg-appleGreen-100 p-6 rounded-2xl shadow-sm border-2 border-forest-200 hover:bg-appleGreen-200 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between group hand-drawn-card">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 bg-purple-100 text-purple-700 rounded-xl flex items-center justify-center text-xl">🛡️</div>
-                        <span class="text-xs text-stone-400 font-mono">YEARLY</span>
+                        <div class="w-12 h-12 bg-purple-100 text-purple-700 rounded-xl flex items-center justify-center text-xl shadow-sm">🛡️</div>
+                        <span class="text-xs text-stone-400 font-mono font-bold">YEARLY</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-600 transition">年度大型支出</h3>
-                        <p class="text-stone-400 text-sm mb-4">保險、稅項等大筆款項</p>
-                        <div class="text-2xl font-bold text-stone-700 font-mono">$ <span x-text="calcYearlyTotal()">0</span></div>
+                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-700 transition">年度大型支出</h3>
+                        <p class="text-stone-500 text-sm mb-4">保險、稅項等大筆款項</p>
+                        <div class="text-2xl font-bold text-forest-700 font-mono">$ <span x-text="calcYearlyTotal()">0</span></div>
                     </div>
                 </div>
 
-                <div @click="currentTab = 'summary'" class="bg-forest-600 p-6 rounded-2xl shadow-md hover:shadow-lg transition cursor-pointer flex flex-col justify-between group text-white lg:col-span-2 border-b-4 border-forest-700">
+                <!-- 卡片 5 (新位置)：原卡片 6 - 全年總開支摘要大卡片 -->
+                <div @click="currentTab = 'summary'" class="bg-forest-600 p-6 rounded-2xl shadow-md hover:shadow-lg transition cursor-pointer flex flex-col justify-between group text-white border-b-4 border-forest-700 hand-drawn-card">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 bg-white bg-opacity-20 text-white rounded-xl flex items-center justify-center text-xl">📊</div>
-                        <span class="text-xs text-forest-100 font-mono">SUMMARY</span>
+                        <div class="w-12 h-12 bg-white bg-opacity-20 text-white rounded-xl flex items-center justify-center text-xl shadow-sm">📊</div>
+                        <span class="text-xs text-forest-100 font-mono font-bold">SUMMARY</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <h3 class="font-bold text-xl mb-1">全年總開支核心摘要</h3>
-                            <p class="text-forest-100 text-sm">全自動跨維度計算</p>
-                        </div>
-                        <div class="text-right flex flex-col justify-end">
+                    <div>
+                        <h3 class="font-bold text-xl mb-1">全年總開支核心摘要</h3>
+                        <p class="text-forest-100 text-sm mb-3">全自動跨維度計算</p>
+                        <div class="flex justify-between items-end">
                             <span class="text-xs text-forest-200 font-bold uppercase">預估每月平均總支出</span>
                             <div class="text-3xl font-bold font-mono">$ <span x-text="calcGrandMonthlyAverage()">0</span></div>
                         </div>
                     </div>
                 </div>
+
+                <!-- 卡片 6 (新位置)：原卡片 5 - 理財規劃卡片 (淺蘋果綠底色) -->
+                <div @click="currentTab = 'planning'" class="bg-appleGreen-100 p-6 rounded-2xl shadow-sm border-2 border-forest-200 hover:bg-appleGreen-200 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between group hand-drawn-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 bg-teal-100 text-teal-700 rounded-xl flex items-center justify-center text-xl shadow-sm">💰</div>
+                        <span class="text-xs text-stone-400 font-mono font-bold">PLANNING</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-stone-800 mb-1 group-hover:text-forest-700 transition">智能理財規劃</h3>
+                        <p class="text-stone-500 text-sm mb-4">規劃收入、計算開支與淨值</p>
+                        <div class="text-2xl font-bold text-emerald-700 font-mono">
+                            Net: $ <span x-text="(calcTotalIncome() - calcGrandMonthlyAverage()).toFixed(2)">0</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
             
             <div class="mt-12 text-center text-stone-300 text-2xl tracking-widest selection:bg-transparent">
@@ -167,6 +207,7 @@
             </div>
         </div>
 
+        <!-- 工具內頁通用導航 -->
         <div x-show="currentTab !== 'dashboard'" class="mb-4 flex items-center justify-between no-print" x-cloak>
             <button @click="currentTab = 'dashboard'" class="text-stone-500 hover:text-forest-600 flex items-center text-sm font-bold bg-white px-4 py-2 rounded-full border border-stone-200 shadow-sm">
                 <i class="fas fa-arrow-left mr-1.5"></i> 返回總覽 Dashboard
@@ -174,6 +215,7 @@
             <span class="text-xs bg-forest-100 text-forest-700 px-2.5 py-1 rounded font-mono font-bold uppercase tracking-wider" x-text="currentTab"></span>
         </div>
 
+        <!-- ==================== 工具 1：每天日常開支 ==================== -->
         <div x-show="currentTab === 'daily'" class="bg-white p-6 md:p-8 hand-drawn-card print-full" x-cloak>
             <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-4 no-print">
                 <h2 class="text-xl md:text-2xl font-bold text-stone-800 flex items-center">🍛 每天日常開支</h2>
@@ -184,34 +226,34 @@
                 </div>
             </div>
             
-            <div class="mb-5 bg-forest-100 p-4 rounded-xl flex justify-between items-center">
-                <span class="text-sm md:text-base font-bold text-forest-700">本日總開支：</span>
-                <span class="text-2xl md:text-3xl font-bold text-forest-600 font-mono">$<span x-text="calcDailyTotal()">0</span></span>
+            <div class="mb-5 bg-amber-50 p-4 frame-daily flex justify-between items-center">
+                <span class="text-sm md:text-base font-bold text-amber-800">本日總開支：</span>
+                <span class="text-2xl md:text-3xl font-bold text-amber-600 font-mono">$<span x-text="calcDailyTotal()">0</span></span>
             </div>
 
-            <form @submit.prevent="addItem('daily')" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
-                <input type="text" x-model="forms.daily.name" placeholder="項目（如：早餐、地鐵）" class="p-3 text-base border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-forest-600" required>
-                <input type="number" x-model.number="forms.daily.amount" placeholder="金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-forest-600" required min="0" step="any">
-                <button type="submit" class="bg-forest-600 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-forest-700 transition shadow-sm">+ 新增項目</button>
+            <form @submit.prevent="addItem('daily')" class="p-4 frame-daily bg-amber-50/30 grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
+                <input type="text" x-model="forms.daily.name" placeholder="項目（如：早餐、地鐵）" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-amber-500" required>
+                <input type="number" x-model.number="forms.daily.amount" placeholder="金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-amber-500" required min="0" step="any">
+                <button type="submit" class="bg-amber-500 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-amber-600 transition shadow-sm">+ 新增項目</button>
             </form>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto p-3 frame-daily bg-white">
                 <table class="w-full text-left text-base md:text-lg">
                     <thead>
-                        <tr class="border-b-2 border-stone-100 text-stone-400 text-sm">
-                            <th class="pb-2">支出項目名稱 (點擊可直接修改)</th>
+                        <tr class="border-b-2 border-amber-100 text-stone-400 text-sm">
+                            <th class="pb-2">支出項目名稱 (點擊直接修改)</th>
                             <th class="pb-2 text-right">金額 ($)</th>
                             <th class="pb-2 text-right no-print w-20">操作</th>
                         </tr>
                     </thead>
                     <tbody>
                         <template x-for="(item, index) in dailyItems" :key="index">
-                            <tr class="border-b border-stone-100 hover:bg-forest-50 transition-colors">
+                            <tr class="border-b border-stone-100 hover:bg-amber-50/40 transition-colors">
                                 <td class="py-3">
-                                    <input type="text" x-model="item.name" @change="saveData('daily')" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-forest-600 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
+                                    <input type="text" x-model="item.name" @change="saveData('daily')" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-amber-500 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
                                 </td>
                                 <td class="py-3 text-right font-mono">
-                                    <input type="number" x-model.number="item.amount" @change="saveData('daily')" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-forest-600 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
+                                    <input type="number" x-model.number="item.amount" @change="saveData('daily')" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-amber-500 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
                                 </td>
                                 <td class="py-3 text-right no-print">
                                     <button @click="deleteItem('daily', index)" class="text-stone-400 hover:text-red-500 p-2"><i class="fas fa-trash-alt"></i></button>
@@ -223,40 +265,41 @@
             </div>
         </div>
 
+        <!-- ==================== 工具 2：月度支出 ==================== -->
         <div x-show="currentTab === 'monthly'" class="bg-white p-6 md:p-8 hand-drawn-card print-full" x-cloak>
             <div class="flex justify-between items-center mb-4 no-print">
                 <h2 class="text-xl md:text-2xl font-bold text-stone-800 flex items-center">🏠 月度固定支出</h2>
                 <button @click="resetSection('monthly')" class="text-sm bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-medium">重設</button>
             </div>
             
-            <div class="mb-5 bg-forest-100 p-4 rounded-xl flex justify-between items-center">
-                <span class="text-sm md:text-base font-bold text-forest-700">每月總固定開支：</span>
-                <span class="text-2xl md:text-3xl font-bold text-forest-600 font-mono">$<span x-text="calcMonthlyTotal()">0</span></span>
+            <div class="mb-5 bg-blue-50 p-4 frame-monthly flex justify-between items-center">
+                <span class="text-sm md:text-base font-bold text-blue-800">每月總固定開支：</span>
+                <span class="text-2xl md:text-3xl font-bold text-blue-600 font-mono">$<span x-text="calcMonthlyTotal()">0</span></span>
             </div>
 
-            <form @submit.prevent="addItem('monthly')" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
-                <input type="text" x-model="forms.monthly.name" placeholder="項目（如：電話費、家用）" class="p-3 text-base border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-forest-600" required>
-                <input type="number" x-model.number="forms.monthly.amount" placeholder="每月金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-forest-600" required min="0" step="any">
-                <button type="submit" class="bg-forest-600 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-forest-700 transition shadow-sm">+ 新增項目</button>
+            <form @submit.prevent="addItem('monthly')" class="p-4 frame-monthly bg-blue-50/30 grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
+                <input type="text" x-model="forms.monthly.name" placeholder="項目（如：電話費、家用）" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-blue-500" required>
+                <input type="number" x-model.number="forms.monthly.amount" placeholder="每月金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-blue-500" required min="0" step="any">
+                <button type="submit" class="bg-blue-500 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-blue-600 transition shadow-sm">+ 新增項目</button>
             </form>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto p-3 frame-monthly bg-white">
                 <table class="w-full text-left text-base md:text-lg">
                     <thead>
-                        <tr class="border-b-2 border-stone-100 text-stone-400 text-sm">
-                            <th class="pb-2">支出項目名稱 (點擊可直接修改)</th>
+                        <tr class="border-b-2 border-blue-100 text-stone-400 text-sm">
+                            <th class="pb-2">支出項目名稱 (點擊直接修改)</th>
                             <th class="pb-2 text-right">金額 ($/月)</th>
                             <th class="pb-2 text-right no-print w-20">操作</th>
                         </tr>
                     </thead>
                     <tbody>
                         <template x-for="(item, index) in monthlyItems" :key="index">
-                            <tr class="border-b border-stone-100 hover:bg-forest-50 transition-colors">
+                            <tr class="border-b border-stone-100 hover:bg-blue-50/40 transition-colors">
                                 <td class="py-3">
-                                    <input type="text" x-model="item.name" @change="saveData('monthly')" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-forest-600 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
+                                    <input type="text" x-model="item.name" @change="saveData('monthly')" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-blue-500 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
                                 </td>
                                 <td class="py-3 text-right font-mono">
-                                    <input type="number" x-model.number="item.amount" @change="saveData('monthly')" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-forest-600 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
+                                    <input type="number" x-model.number="item.amount" @change="saveData('monthly')" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-blue-500 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
                                 </td>
                                 <td class="py-3 text-right no-print">
                                     <button @click="deleteItem('monthly', index)" class="text-stone-400 hover:text-red-500 p-2"><i class="fas fa-trash-alt"></i></button>
@@ -268,6 +311,7 @@
             </div>
         </div>
 
+        <!-- ==================== 工具 3：季度支出 ==================== -->
         <div x-show="currentTab === 'quarterly'" class="bg-white p-6 md:p-8 hand-drawn-card print-full" x-cloak>
             <div class="flex justify-between items-center mb-4 no-print">
                 <h2 class="text-xl md:text-2xl font-bold text-stone-800 flex items-center">⚡ 季度週期開支</h2>
@@ -275,39 +319,39 @@
             </div>
             
             <div class="grid grid-cols-2 gap-4 mb-4">
-                <div class="bg-forest-100 p-4 rounded-xl flex flex-col sm:flex-row sm:justify-between sm:items-center">
-                    <span class="text-sm font-bold text-forest-700">每季總開支：</span>
-                    <span class="text-xl md:text-2xl font-bold text-forest-600 font-mono">$<span x-text="calcQuarterlyTotal()">0</span></span>
+                <div class="bg-emerald-50 p-4 frame-quarterly flex flex-col sm:flex-row sm:justify-between sm:items-center">
+                    <span class="text-sm font-bold text-emerald-800">每季總開支：</span>
+                    <span class="text-xl md:text-2xl font-bold text-emerald-600 font-mono">$<span x-text="calcQuarterlyTotal()">0</span></span>
                 </div>
-                <div class="bg-stone-100 p-4 rounded-xl flex flex-col sm:flex-row sm:justify-between sm:items-center">
+                <div class="bg-stone-50 p-4 frame-quarterly flex flex-col sm:flex-row sm:justify-between sm:items-center">
                     <span class="text-sm font-bold text-stone-600">折合每月：</span>
                     <span class="text-xl md:text-2xl font-bold text-stone-700 font-mono">$<span x-text="(calcQuarterlyTotal() / 3).toFixed(2)">0</span></span>
                 </div>
             </div>
 
-            <form @submit.prevent="addItem('quarterly')" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
-                <input type="text" x-model="forms.quarterly.name" placeholder="項目（如：電費、煤氣）" class="p-3 text-base border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-forest-600" required>
-                <input type="number" x-model.number="forms.quarterly.amount" placeholder="季度金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-forest-600" required min="0" step="any">
-                <button type="submit" class="bg-forest-600 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-forest-700 transition shadow-sm">+ 新增項目</button>
+            <form @submit.prevent="addItem('quarterly')" class="p-4 frame-quarterly bg-emerald-50/30 grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
+                <input type="text" x-model="forms.quarterly.name" placeholder="項目（如：電費、煤氣）" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-emerald-500" required>
+                <input type="number" x-model.number="forms.quarterly.amount" placeholder="季度金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-emerald-500" required min="0" step="any">
+                <button type="submit" class="bg-emerald-500 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-emerald-600 transition shadow-sm">+ 新增項目</button>
             </form>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto p-3 frame-quarterly bg-white">
                 <table class="w-full text-left text-base md:text-lg">
                     <thead>
-                        <tr class="border-b-2 border-stone-100 text-stone-400 text-sm">
-                            <th class="pb-2">支出項目名稱 (點擊可直接修改)</th>
+                        <tr class="border-b-2 border-emerald-100 text-stone-400 text-sm">
+                            <th class="pb-2">支出項目名稱 (點擊直接修改)</th>
                             <th class="pb-2 text-right">每季金額 ($)</th>
                             <th class="pb-2 text-right w-20 no-print">操作</th>
                         </tr>
                     </thead>
                     <tbody>
                         <template x-for="(item, index) in quarterlyItems" :key="index">
-                            <tr class="border-b border-stone-100 hover:bg-forest-50 transition-colors">
+                            <tr class="border-b border-stone-100 hover:bg-emerald-50/40 transition-colors">
                                 <td class="py-3">
-                                    <input type="text" x-model="item.name" @change="saveData('quarterly')" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-forest-600 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
+                                    <input type="text" x-model="item.name" @change="saveData('quarterly')" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-emerald-500 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
                                 </td>
                                 <td class="py-3 text-right font-mono">
-                                    <input type="number" x-model.number="item.amount" @change="saveData('quarterly')" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-forest-600 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
+                                    <input type="number" x-model.number="item.amount" @change="saveData('quarterly')" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-emerald-500 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
                                 </td>
                                 <td class="py-3 text-right no-print">
                                     <button @click="deleteItem('quarterly', index)" class="text-stone-400 hover:text-red-500 p-2"><i class="fas fa-trash-alt"></i></button>
@@ -319,6 +363,7 @@
             </div>
         </div>
 
+        <!-- ==================== 工具 4：年度支出 ==================== -->
         <div x-show="currentTab === 'yearly'" class="bg-white p-6 md:p-8 hand-drawn-card print-full" x-cloak>
             <div class="flex justify-between items-center mb-4 no-print">
                 <h2 class="text-xl md:text-2xl font-bold text-stone-800 flex items-center">🛡️ 年度大型支出</h2>
@@ -326,39 +371,39 @@
             </div>
             
             <div class="grid grid-cols-2 gap-4 mb-4">
-                <div class="bg-forest-100 p-4 rounded-xl flex flex-col sm:flex-row sm:justify-between sm:items-center">
-                    <span class="text-sm font-bold text-forest-700">年度總開支：</span>
-                    <span class="text-xl md:text-2xl font-bold text-forest-600 font-mono">$<span x-text="calcYearlyTotal()">0</span></span>
+                <div class="bg-purple-50 p-4 frame-yearly flex flex-col sm:flex-row sm:justify-between sm:items-center">
+                    <span class="text-sm font-bold text-purple-800">年度總開支：</span>
+                    <span class="text-xl md:text-2xl font-bold text-purple-600 font-mono">$<span x-text="calcYearlyTotal()">0</span></span>
                 </div>
-                <div class="bg-stone-100 p-4 rounded-xl flex flex-col sm:flex-row sm:justify-between sm:items-center">
+                <div class="bg-stone-50 p-4 frame-yearly flex flex-col sm:flex-row sm:justify-between sm:items-center">
                     <span class="text-sm font-bold text-stone-600">折合每月：</span>
                     <span class="text-xl md:text-2xl font-bold text-stone-700 font-mono">$<span x-text="(calcYearlyTotal() / 12).toFixed(2)">0</span></span>
                 </div>
             </div>
 
-            <form @submit.prevent="addItem('yearly')" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
-                <input type="text" x-model="forms.yearly.name" placeholder="項目（如：保險、稅款）" class="p-3 text-base border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-forest-600" required>
-                <input type="number" x-model.number="forms.yearly.amount" placeholder="年度金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-forest-600" required min="0" step="any">
-                <button type="submit" class="bg-forest-600 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-forest-700 transition shadow-sm">+ 新增項目</button>
+            <form @submit.prevent="addItem('yearly')" class="p-4 frame-yearly bg-purple-50/30 grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
+                <input type="text" x-model="forms.yearly.name" placeholder="項目（如：保險、稅款）" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-purple-500" required>
+                <input type="number" x-model.number="forms.yearly.amount" placeholder="年度金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-purple-500" required min="0" step="any">
+                <button type="submit" class="bg-purple-500 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-purple-600 transition shadow-sm">+ 新增項目</button>
             </form>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto p-3 frame-yearly bg-white">
                 <table class="w-full text-left text-base md:text-lg">
                     <thead>
-                        <tr class="border-b-2 border-stone-100 text-stone-400 text-sm">
-                            <th class="pb-2">支出項目名稱 (點擊可直接修改)</th>
+                        <tr class="border-b-2 border-purple-100 text-stone-400 text-sm">
+                            <th class="pb-2">支出項目名稱 (點擊直接修改)</th>
                             <th class="pb-2 text-right">年度金額 ($)</th>
                             <th class="pb-2 text-right w-20 no-print">操作</th>
                         </tr>
                     </thead>
                     <tbody>
                         <template x-for="(item, index) in yearlyItems" :key="index">
-                            <tr class="border-b border-stone-100 hover:bg-forest-50 transition-colors">
+                            <tr class="border-b border-stone-100 hover:bg-purple-50/40 transition-colors">
                                 <td class="py-3">
-                                    <input type="text" x-model="item.name" @change="saveData('yearly')" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-forest-600 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
+                                    <input type="text" x-model="item.name" @change="saveData('yearly')" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-purple-500 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
                                 </td>
                                 <td class="py-3 text-right font-mono">
-                                    <input type="number" x-model.number="item.amount" @change="saveData('yearly')" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-forest-600 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
+                                    <input type="number" x-model.number="item.amount" @change="saveData('yearly')" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-purple-500 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
                                 </td>
                                 <td class="py-3 text-right no-print">
                                     <button @click="deleteItem('yearly', index)" class="text-stone-400 hover:text-red-500 p-2"><i class="fas fa-trash-alt"></i></button>
@@ -370,6 +415,7 @@
             </div>
         </div>
 
+        <!-- ==================== 工具 5 (新位置)：全年總開支摘要頁 ==================== -->
         <div x-show="currentTab === 'summary'" class="bg-white p-6 md:p-8 hand-drawn-card print-full" x-cloak>
             <div class="flex justify-between items-center mb-6 no-print">
                 <h2 class="text-xl md:text-2xl font-bold text-stone-800 flex items-center">📊 全年總整合總結</h2>
@@ -384,14 +430,14 @@
                     <p class="text-forest-100 text-sm mb-1">推算預估全年總開支</p>
                     <div class="text-3xl font-bold font-mono">$ <span x-text="calcGrandYearlyTotal()">0</span></div>
                 </div>
-                <div class="bg-stone-100 text-stone-800 p-6 rounded-2xl border-2 border-stone-200">
+                <div class="bg-stone-50 text-stone-800 p-6 frame-summary">
                     <p class="text-stone-500 text-sm mb-1">各項攤分預估每月總開支</p>
                     <div class="text-3xl font-bold font-mono text-forest-700">$ <span x-text="calcGrandMonthlyAverage()">0</span></div>
                 </div>
             </div>
 
             <h3 class="font-bold text-stone-600 mb-4 text-sm uppercase tracking-wider">開支結構比例</h3>
-            <div class="space-y-3 mb-6 text-base">
+            <div class="space-y-3 mb-6 text-base p-3 frame-summary bg-white">
                 <div class="flex justify-between items-center p-3 bg-stone-50 rounded-xl border border-stone-100">
                     <span class="font-medium text-stone-700">🍛 每日日常開支 (按年推算)</span>
                     <span class="font-mono font-bold text-stone-600">$ <span x-text="(calcDailyTotal() * 365).toFixed(2)">0</span> /年</span>
@@ -416,8 +462,91 @@
             </div>
         </div>
 
+        <!-- ==================== 工具 6 (新位置)：智能理財規劃 ==================== -->
+        <div x-show="currentTab === 'planning'" class="bg-white p-6 md:p-8 hand-drawn-card print-full" x-cloak>
+            <div class="flex justify-between items-center mb-6 no-print">
+                <h2 class="text-xl md:text-2xl font-bold text-stone-800 flex items-center">💰 智能理財規劃</h2>
+                <button @click="resetSection('income')" class="text-sm bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-medium">重設收入</button>
+            </div>
+
+            <!-- 自動聯動開支摘要框架 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="p-4 bg-stone-50 frame-planning flex justify-between items-center">
+                    <span class="text-sm font-bold text-stone-600">自動抓取：每年總開支</span>
+                    <span class="text-xl font-bold text-stone-700 font-mono">$ <span x-text="calcGrandYearlyTotal()">0</span></span>
+                </div>
+                <div class="p-4 bg-stone-50 frame-planning flex justify-between items-center">
+                    <span class="text-sm font-bold text-stone-600">自動抓取：每月平均開支</span>
+                    <span class="text-xl font-bold text-stone-700 font-mono">$ <span x-text="calcGrandMonthlyAverage()">0</span></span>
+                </div>
+            </div>
+
+            <!-- 核心財務規劃看板：總收入與核心淨利潤 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                <div class="bg-emerald-50 text-emerald-800 p-6 frame-planning">
+                    <p class="text-emerald-700 text-sm font-bold mb-1">📋 預估每月總收入</p>
+                    <div class="text-3xl font-bold font-mono text-emerald-600">$ <span x-text="calcTotalIncome()">0</span></div>
+                </div>
+                <div class="p-6 frame-planning shadow-inner transition-colors"
+                     :class="(calcTotalIncome() - calcGrandMonthlyAverage()) >= 0 ? 'bg-appleGreen-50 text-forest-700' : 'bg-red-50 text-red-700'">
+                    <p class="text-sm font-bold mb-1">🍃 每月剩餘淨收入 (收入 - 開支)</p>
+                    <div class="text-3xl font-bold font-mono">
+                        $ <span x-text="(calcTotalIncome() - calcGrandMonthlyAverage()).toFixed(2)">0</span>
+                    </div>
+                    <p class="text-xs mt-1 text-stone-400 font-sans" x-text="(calcTotalIncome() - calcGrandMonthlyAverage()) >= 0 ? '🌱 盈餘狀態，繼續保持良好理財習慣！' : '⚠️ 出現赤字，請考慮減少開支或增加收入。'"></p>
+                </div>
+            </div>
+
+            <!-- 新增收入表單 -->
+            <h3 class="font-bold text-stone-700 mb-2 text-base">➕ 新增每月收入來源</h3>
+            <form @submit.prevent="addIncomeItem()" class="p-4 frame-planning bg-emerald-50/20 grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 no-print">
+                <input type="text" x-model="forms.income.name" placeholder="收入來源（如：薪金、股息、保險收益）" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-emerald-500" required>
+                <input type="number" x-model.number="forms.income.amount" placeholder="每月金額 ($)" class="p-3 text-base border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-emerald-500" required min="0" step="any">
+                <button type="submit" class="bg-emerald-600 text-white text-base py-3 px-4 rounded-xl font-bold hover:bg-emerald-700 transition shadow-sm">+ 新增收入</button>
+            </form>
+
+            <!-- 收入清單細項表格 -->
+            <h3 class="font-bold text-stone-700 mb-2 text-base">📄 每月收入細項清單 (可隨時點擊直接修改)</h3>
+            <div class="overflow-x-auto p-3 frame-planning bg-white mb-6">
+                <table class="w-full text-left text-base md:text-lg">
+                    <thead>
+                        <tr class="border-b-2 border-emerald-100 text-stone-400 text-sm">
+                            <th class="pb-2">收入來源</th>
+                            <th class="pb-2 text-right">每月預估金額 ($)</th>
+                            <th class="pb-2 text-right w-20 no-print">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template x-for="(item, index) in incomeItems" :key="index">
+                            <tr class="border-b border-stone-100 hover:bg-emerald-50/40 transition-colors">
+                                <td class="py-3">
+                                    <input type="text" x-model="item.name" @change="saveIncomeData()" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-emerald-500 focus:bg-white p-1 rounded focus:outline-none font-medium text-stone-800">
+                                </td>
+                                <td class="py-3 text-right font-mono">
+                                    <input type="number" x-model.number="item.amount" @change="saveIncomeData()" class="w-32 text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-emerald-500 focus:bg-white p-1 rounded focus:outline-none font-bold text-stone-700" step="any">
+                                </td>
+                                <td class="py-3 text-right no-print">
+                                    <button @click="deleteIncomeItem(index)" class="text-stone-400 hover:text-red-500 p-2"><i class="fas fa-trash-alt"></i></button>
+                                </td>
+                            </tr>
+                        </template>
+                        <tr x-show="incomeItems.length === 0">
+                            <td colspan="3" class="text-center py-6 text-stone-400 text-sm">目前還沒有輸入任何收入來源喔 🌾</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 理財規劃專屬頁底備註欄 -->
+            <div class="border-t-2 border-stone-100 pt-5">
+                <label class="block font-bold text-stone-700 mb-2 text-sm md:text-base">📝 理財規劃專屬備註 / 目標手札</label>
+                <textarea x-model="planningNote" @input="savePlanningNotes()" placeholder="喺度寫下你嘅儲蓄目標、投資規劃或者財富自由藍圖...（備註會自動儲存）" rows="4" class="w-full p-4 border-2 border-stone-200 bg-stone-50 hand-drawn-input focus:outline-none focus:border-emerald-500 text-base"></textarea>
+            </div>
+        </div>
+
     </main>
 
+    <!-- JS 邏輯控制 -->
     <script>
         function financeApp() {
             return {
@@ -426,17 +555,20 @@
                 passwordInput: '',
                 correctPassword: '0000',
                 summaryNote: '',
+                planningNote: '',
                 
                 dailyItems: [],
                 monthlyItems: [],
                 quarterlyItems: [],
                 yearlyItems: [],
+                incomeItems: [],
 
                 forms: {
                     daily: { name: '', amount: '' },
                     monthly: { name: '', amount: '' },
                     quarterly: { name: '', amount: '' },
-                    yearly: { name: '', amount: '' }
+                    yearly: { name: '', amount: '' },
+                    income: { name: '', amount: '' }
                 },
 
                 loginError: false,
@@ -449,7 +581,10 @@
                     this.monthlyItems = JSON.parse(localStorage.getItem('fm_monthly') || '[]');
                     this.quarterlyItems = JSON.parse(localStorage.getItem('fm_quarterly') || '[]');
                     this.yearlyItems = JSON.parse(localStorage.getItem('fm_yearly') || '[]');
+                    this.incomeItems = JSON.parse(localStorage.getItem('fm_income') || '[]');
+                    
                     this.summaryNote = localStorage.getItem('fm_note') || '';
+                    this.planningNote = localStorage.getItem('fm_planning_note') || '';
                 },
 
                 unlock() {
@@ -502,8 +637,33 @@
                     });
                     localStorage.setItem(`fm_${type}`, JSON.stringify(this[`${type}Items`]));
                 },
+
+                addIncomeItem() {
+                    const item = {
+                        name: this.forms.income.name,
+                        amount: parseFloat(this.forms.income.amount) || 0
+                    };
+                    this.incomeItems.push(item);
+                    this.saveIncomeData();
+                    this.forms.income.name = '';
+                    this.forms.income.amount = '';
+                },
+                deleteIncomeItem(index) {
+                    this.incomeItems.splice(index, 1);
+                    this.saveIncomeData();
+                },
+                saveIncomeData() {
+                    this.incomeItems.forEach(item => {
+                        if (typeof item.amount === 'string') item.amount = parseFloat(item.amount) || 0;
+                    });
+                    localStorage.setItem('fm_income', JSON.stringify(this.incomeItems));
+                },
+
                 saveNotes() {
                     localStorage.setItem('fm_note', this.summaryNote);
+                },
+                savePlanningNotes() {
+                    localStorage.setItem('fm_planning_note', this.planningNote);
                 },
 
                 resetSection(type) {
@@ -512,11 +672,17 @@
                         if (type === 'monthly') this.monthlyItems = [];
                         if (type === 'quarterly') this.quarterlyItems = [];
                         if (type === 'yearly') this.yearlyItems = [];
-                        this.saveData(type);
+                        if (type === 'income') this.incomeItems = [];
+                        
+                        if (type === 'income') {
+                            this.saveIncomeData();
+                        } else {
+                            this.saveData(type);
+                        }
                     }
                 },
                 resetAll() {
-                    if (confirm("⚠️ 警告：這將徹底清除全站所有記帳數據及密碼！確定嗎？")) {
+                    if (confirm("⚠️ 警告：這將徹底清除全站所有記帳數據、收入規劃及密碼！確定嗎？")) {
                         localStorage.clear();
                         location.reload();
                     }
@@ -526,6 +692,7 @@
                 calcMonthlyTotal() { return this.monthlyItems.reduce((sum, i) => sum + Number(i.amount), 0); },
                 calcQuarterlyTotal() { return this.quarterlyItems.reduce((sum, i) => sum + Number(i.amount), 0); },
                 calcYearlyTotal() { return this.yearlyItems.reduce((sum, i) => sum + Number(i.amount), 0); },
+                calcTotalIncome() { return this.incomeItems.reduce((sum, i) => sum + Number(i.amount), 0); },
 
                 calcGrandYearlyTotal() {
                     const d = this.calcDailyTotal() * 365;

@@ -453,151 +453,162 @@
             </div>
         </div>
 
-        <div x-show="currentTab === 'planning'" class="bg-white p-4 md:p-8 hand-drawn-card print-full" x-cloak>
-            <div class="flex justify-between items-center mb-6 no-print">
+        <div x-show="currentTab === 'planning'" class="bg-white p-5 md:p-8 hand-drawn-card print-full" x-cloak>
+            <div class="flex justify-between items-center mb-5 no-print">
                 <h2 class="text-xl md:text-2xl font-bold text-stone-800 flex items-center">💰 智能理財規劃</h2>
                 <div class="flex items-center space-x-2">
-                    <button @click="window.print()" class="text-sm bg-forest-600 text-white hover:bg-forest-700 px-3 py-1.5 rounded-lg font-bold shadow-sm">列印</button>
-                    <button @click="resetSection('income')" class="text-sm bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-medium">重設收入</button>
+                    <button @click="window.print()" class="bg-forest-600 text-white hover:bg-forest-700 px-3 py-1.5 rounded-xl font-bold shadow-sm text-sm md:text-base">列印報告</button>
+                    <button @click="resetSection('income')" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-xl font-medium text-sm md:text-base">重設收入</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
-                <div class="p-3 bg-stone-50 rounded-xl border border-stone-200 flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-4 mb-4 p-4 border border-stone-200 rounded-2xl bg-stone-50/50 shadow-sm">
+                <div class="p-3 bg-white rounded-xl border border-stone-200 flex flex-col justify-between">
                     <span class="text-stone-500 font-medium">每年總開支</span>
-                    <span class="text-base font-bold text-stone-700 font-mono mt-1">$ <span x-text="calcGrandYearlyTotal()">0</span></span>
+                    <span class="font-bold text-stone-800 font-mono mt-1 text-lg md:text-xl">$ <span x-text="calcGrandYearlyTotal()">0</span></span>
                 </div>
-                <div class="p-3 bg-stone-50 rounded-xl border border-stone-200 flex flex-col justify-between">
+                <div class="p-3 bg-white rounded-xl border border-stone-200 flex flex-col justify-between">
                     <span class="text-stone-500 font-medium">每月平攤開支</span>
-                    <span class="text-base font-bold text-stone-700 font-mono mt-1">$ <span x-text="calcGrandMonthlyAverage()">0</span></span>
+                    <span class="font-bold text-stone-800 font-mono mt-1 text-lg md:text-xl">$ <span x-text="calcGrandMonthlyAverage()">0</span></span>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div class="p-4 bg-stone-50 rounded-xl border border-stone-200 grid grid-cols-1 gap-2">
-                    <div class="bg-emerald-50 text-emerald-800 p-3 rounded-lg border border-emerald-100 flex justify-between items-center text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5 p-4 border border-stone-200 rounded-2xl bg-stone-50/30 shadow-sm">
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="bg-emerald-50 text-emerald-800 p-3 rounded-xl border border-emerald-200 flex justify-between items-center shadow-sm">
                         <span class="font-bold">預估每月總收入</span>
-                        <span class="font-bold font-mono text-emerald-600">$ <span x-text="calcTotalIncome()">0</span></span>
+                        <span class="font-bold font-mono text-emerald-600 text-lg md:text-xl">$ <span x-text="calcTotalIncome()">0</span></span>
                     </div>
-                    <div class="p-3 rounded-lg border text-sm" :class="(calcTotalIncome() - calcGrandMonthlyAverage()) >= 0 ? 'bg-appleGreen-50 text-forest-700 border-forest-100' : 'bg-red-50 text-red-700 border-red-100'">
+                    <div class="p-3 rounded-xl border shadow-sm" :class="(calcTotalIncome() - calcGrandMonthlyAverage()) >= 0 ? 'bg-appleGreen-50 text-forest-700 border-forest-200' : 'bg-red-50 text-red-700 border-red-200'">
                         <div class="flex justify-between items-center">
                             <span class="font-bold">每月剩餘淨收入</span>
-                            <span class="font-bold font-mono">$ <span x-text="(calcTotalIncome() - calcGrandMonthlyAverage()).toFixed(2)">0</span></span>
+                            <span class="font-bold font-mono text-lg md:text-xl">$ <span x-text="(calcTotalIncome() - calcGrandMonthlyAverage()).toFixed(2)">0</span></span>
                         </div>
                     </div>
                 </div>
 
-                <div class="p-4 bg-forest-600 text-white rounded-xl grid grid-cols-1 gap-2 shadow-sm text-sm">
-                    <div class="bg-white bg-opacity-10 p-3 rounded-lg flex justify-between items-center">
-                        <span class="text-forest-100">預估全年總收入</span>
-                        <span class="font-bold font-mono">$ <span x-text="(calcTotalIncome() * 12).toFixed(2)">0</span></span>
+                <div class="bg-forest-600 text-white p-4 rounded-xl grid grid-cols-1 gap-3 shadow-md border-b-4 border-forest-700">
+                    <div class="bg-white bg-opacity-10 p-2.5 rounded-lg flex justify-between items-center">
+                        <span class="text-forest-100 font-medium">預估全年總收入</span>
+                        <span class="font-bold font-mono text-lg md:text-xl">$ <span x-text="(calcTotalIncome() * 12).toFixed(2)">0</span></span>
                     </div>
-                    <div class="bg-white bg-opacity-20 p-3 rounded-lg flex justify-between items-center">
-                        <span class="text-forest-100">每年剩餘淨收入</span>
-                        <span class="font-bold font-mono">$ <span x-text="((calcTotalIncome() * 12) - parseFloat(calcGrandYearlyTotal())).toFixed(2)">0</span></span>
+                    <div class="bg-white bg-opacity-20 p-2.5 rounded-lg flex justify-between items-center">
+                        <span class="text-forest-100 font-bold">每年剩餘淨收入</span>
+                        <span class="font-bold font-mono text-xl md:text-2xl">$ <span x-text="((calcTotalIncome() * 12) - parseFloat(calcGrandYearlyTotal())).toFixed(2)">0</span></span>
                     </div>
                 </div>
             </div>
 
-            <h3 class="font-bold text-stone-700 mb-2 text-sm">➕ 新增每月收入來源</h3>
-            <form @submit.prevent="addIncomeItem()" class="p-3 bg-stone-50 border border-stone-200 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6 no-print">
-                <input type="text" x-model="forms.income.name" placeholder="收入來源" class="p-2.5 text-sm border bg-white rounded-lg focus:outline-none focus:border-emerald-500" required>
-                <input type="number" x-model.number="forms.income.amount" placeholder="每月金額 ($)" class="p-2.5 text-sm border bg-white rounded-lg focus:outline-none focus:border-emerald-500" required min="0" step="any">
-                <button type="submit" class="bg-emerald-600 text-white text-sm py-2.5 px-4 rounded-lg font-bold hover:bg-emerald-700 transition">新增</button>
-            </form>
+            <div class="p-4 border border-stone-200 rounded-2xl mb-5 bg-white shadow-sm">
+                <h3 class="font-bold text-stone-700 mb-3 flex items-center">
+                    <span class="text-xl mr-1.5">➕</span>新增每月收入來源
+                </h3>
+                <form @submit.prevent="addIncomeItem()" class="p-3 bg-stone-50 border border-stone-200 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 no-print">
+                    <input type="text" x-model="forms.income.name" placeholder="收入來源（如：薪金、股息）" class="p-3 border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-emerald-500 text-base">
+                    <input type="number" x-model.number="forms.income.amount" placeholder="每月金額 ($)" class="p-3 border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-emerald-500 text-base" min="0" step="any">
+                    <button type="submit" class="bg-emerald-600 text-white py-3 px-4 rounded-xl font-bold hover:bg-emerald-700 transition shadow-sm text-base">新增來源</button>
+                </form>
 
-            <div class="overflow-x-auto border border-stone-200 rounded-xl bg-white mb-6">
-                <table class="w-full text-left text-sm">
-                    <thead>
-                        <tr class="bg-stone-50 border-b border-stone-200 text-stone-500 font-medium">
-                            <th class="p-2.5">收入來源</th>
-                            <th class="p-2.5 text-right">預估金額 ($/月)</th>
-                            <th class="p-2.5 text-right w-16 no-print">操作</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <template x-for="(item, index) in incomeItems" :key="index">
-                            <tr class="border-b border-stone-100 hover:bg-stone-50/50">
-                                <td class="p-2">
-                                    <input type="text" x-model="item.name" @change="saveIncomeData()" class="w-full bg-transparent p-1 focus:bg-white focus:border rounded focus:outline-none text-stone-800">
-                                </td>
-                                <td class="p-2 text-right font-mono">
-                                    <input type="number" x-model.number="item.amount" @change="saveIncomeData()" class="w-24 text-right bg-transparent p-1 focus:bg-white focus:border rounded focus:outline-none text-stone-700" step="any">
-                                </td>
-                                <td class="p-2 text-right no-print">
-                                    <button @click="deleteIncomeItem(index)" class="text-stone-400 hover:text-red-500 p-1"><i class="fas fa-trash-alt"></i></button>
-                                </td>
+                <div class="overflow-x-auto border border-stone-200 rounded-xl bg-white">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-stone-50 border-b border-stone-200 text-stone-500 font-medium">
+                                <th class="p-3">收入來源</th>
+                                <th class="p-3 text-right">預估金額 ($/月)</th>
+                                <th class="p-3 text-right w-16 no-print">操作</th>
                             </tr>
-                        </template>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            <template x-for="(item, index) in incomeItems" :key="index">
+                                <tr class="border-b border-stone-100 hover:bg-stone-50/50 transition-colors">
+                                    <td class="p-2">
+                                        <input type="text" x-model="item.name" @change="saveIncomeData()" class="w-full bg-transparent p-1.5 border-b border-transparent hover:border-stone-300 focus:border-emerald-500 focus:bg-white rounded focus:outline-none font-medium text-stone-800">
+                                    </td>
+                                    <td class="p-2 text-right font-mono">
+                                        <input type="number" x-model.number="item.amount" @change="saveIncomeData()" class="w-32 text-right bg-transparent p-1.5 border-b border-transparent hover:border-stone-300 focus:border-emerald-500 focus:bg-white rounded focus:outline-none font-bold text-stone-700" step="any">
+                                    </td>
+                                    <td class="p-2 text-right no-print">
+                                        <button @click="deleteIncomeItem(index)" class="text-stone-400 hover:text-red-500 p-2"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                            </template>
+                            <tr x-show="incomeItems.length === 0">
+                                <td colspan="3" class="text-center py-4 text-stone-400 text-sm">目前沒有登記任何收入來源。🌿</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
-            <div class="border-t-2 border-stone-100 pt-6">
+            <div class="border border-stone-200 rounded-2xl p-4 bg-white shadow-sm">
                 <div class="flex justify-between items-center mb-3">
-                    <h3 class="font-bold text-stone-800 text-base flex items-center">🎯 理財規劃項目及目標手札</h3>
-                    <span class="text-[10px] bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded font-mono font-bold">V2.1 SLIM</span>
+                    <h3 class="font-bold text-stone-800 flex items-center">
+                        <span class="text-xl mr-1.5">🎯</span>理財規劃項目及目標手札
+                    </h3>
+                    <span class="text-xs bg-teal-100 text-teal-800 px-2 py-0.5 rounded-md font-mono font-bold">V2.2 SLIM+</span>
                 </div>
 
-                <form @submit.prevent="addPlanGoal()" class="p-3 bg-stone-50 border border-stone-200 rounded-xl grid grid-cols-1 sm:grid-cols-4 gap-2 mb-4 no-print">
-                    <input type="text" x-model="forms.goal.name" placeholder="目標項目（如：週年旅行）" class="p-2.5 text-sm border bg-white rounded-lg focus:outline-none focus:border-teal-500 sm:col-span-2" required>
-                    <input type="number" x-model.number="forms.goal.targetAmount" placeholder="總預算 ($)" class="p-2.5 text-sm border bg-white rounded-lg focus:outline-none focus:border-teal-500" required min="0" step="any">
-                    <input type="number" x-model.number="forms.goal.monthlySave" placeholder="月儲蓄 ($)" class="p-2.5 text-sm border bg-white rounded-lg focus:outline-none focus:border-teal-500" required min="1" step="any">
-                    <div class="sm:col-span-4 flex flex-col sm:flex-row gap-2 items-center justify-between">
-                        <input type="number" x-model.number="forms.goal.extraInflow" placeholder="💡 預計單次額外資金調動（如獎金，無則填0）" class="p-2.5 text-sm border bg-white rounded-lg focus:outline-none focus:border-teal-500 w-full sm:flex-1">
-                        <button type="submit" class="bg-teal-600 text-white text-sm py-2 px-5 rounded-lg font-bold hover:bg-teal-700 transition w-full sm:w-auto">+ 建立目標</button>
+                <form @submit.prevent="addPlanGoal()" class="p-3 bg-stone-50 border border-stone-200 rounded-xl grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4 no-print">
+                    <input type="text" x-model="forms.goal.name" placeholder="目標項目（如：週年旅行、買車）" class="p-3 border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-teal-500 sm:col-span-2 text-base" required>
+                    <input type="number" x-model.number="forms.goal.targetAmount" placeholder="總預算 ($)" class="p-3 border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-teal-500 text-base" required min="0" step="any">
+                    <input type="number" x-model.number="forms.goal.monthlySave" placeholder="月儲蓄 ($)" class="p-3 border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-teal-500 text-base" required min="1" step="any">
+                    <div class="sm:col-span-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
+                        <input type="number" x-model.number="forms.goal.extraInflow" placeholder="💡 預計單次額外資金調動（如年終獎金，無則填0）" class="p-3 border-2 border-stone-200 bg-white hand-drawn-input focus:outline-none focus:border-teal-500 w-full sm:flex-1 text-base">
+                        <button type="submit" class="bg-teal-600 text-white py-3 px-5 rounded-xl font-bold hover:bg-teal-700 transition w-full sm:w-auto text-base whitespace-nowrap shadow-sm">+ 建立目標</button>
                     </div>
                 </form>
 
-                <div class="overflow-x-auto border border-stone-200 rounded-xl bg-white mb-6">
-                    <table class="w-full text-left text-xs md:text-sm table-fixed min-w-[560px] md:min-w-full">
+                <div class="overflow-x-auto border border-stone-200 rounded-xl bg-white mb-4">
+                    <table class="w-full text-left table-fixed min-w-[640px] md:min-w-full">
                         <thead>
-                            <tr class="bg-stone-50 border-b border-stone-200 text-stone-500 font-medium">
-                                <th class="p-2 w-[24%]">項目</th>
-                                <th class="p-2 text-right w-[15%]">總預算</th>
-                                <th class="p-2 text-right w-[15%]">月儲蓄</th>
-                                <th class="p-2 text-right w-[16%] text-emerald-800 bg-emerald-50/50">額外資金</th>
-                                <th class="p-2 text-center w-[16%] text-teal-800 bg-teal-50/30">達成時間</th>
-                                <th class="p-2 text-right w-[14%] text-forest-800 bg-appleGreen-50">總額</th>
-                                <th class="p-2 text-right w-[10px] md:w-12 no-print"></th>
+                            <tr class="bg-stone-50 border-b border-stone-200 text-stone-500 font-medium text-sm md:text-base">
+                                <th class="p-3 w-[20%]">項目</th>
+                                <th class="p-3 text-right w-[16%]">總預算</th>
+                                <th class="p-3 text-right w-[16%]">月儲蓄</th>
+                                <th class="p-3 text-right w-[18%] text-emerald-800 bg-emerald-50/50">額外資金</th>
+                                <th class="p-3 text-center w-[16%] text-teal-800 bg-teal-50/30">達成時間</th>
+                                <th class="p-3 text-right w-[14%] text-forest-800 bg-appleGreen-50">總額</th>
+                                <th class="p-3 text-right w-12 no-print"></th>
                             </tr>
                         </thead>
                         <tbody>
                             <template x-for="(goal, index) in planGoals" :key="index">
-                                <tr class="border-b border-stone-100 hover:bg-stone-50/30">
-                                    <td class="p-1.5 break-words">
-                                        <input type="text" x-model="goal.name" @change="saveGoalsData()" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-500 focus:bg-white p-0.5 rounded focus:outline-none text-stone-800 text-xs font-medium">
+                                <tr class="border-b border-stone-100 hover:bg-stone-50/30 transition-colors">
+                                    <td class="p-2 break-words">
+                                        <input type="text" x-model="goal.name" @change="saveGoalsData()" class="w-full bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-500 focus:bg-white p-1 rounded focus:outline-none text-stone-800 font-medium">
                                     </td>
-                                    <td class="p-1.5 text-right font-mono">
-                                        <input type="number" x-model.number="goal.targetAmount" @change="saveGoalsData()" class="w-full text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-500 focus:bg-white p-0.5 rounded focus:outline-none text-stone-700 text-xs font-bold" step="any">
+                                    <td class="p-2 text-right font-mono">
+                                        <input type="number" x-model.number="goal.targetAmount" @change="saveGoalsData()" class="w-full text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-500 focus:bg-white p-1 rounded focus:outline-none text-stone-700 font-bold" step="any">
                                     </td>
-                                    <td class="p-1.5 text-right font-mono">
-                                        <input type="number" x-model.number="goal.monthlySave" @change="saveGoalsData()" class="w-full text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-500 focus:bg-white p-0.5 rounded focus:outline-none text-stone-700 text-xs font-bold" step="any">
+                                    <td class="p-2 text-right font-mono">
+                                        <input type="number" x-model.number="goal.monthlySave" @change="saveGoalsData()" class="w-full text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-500 focus:bg-white p-1 rounded focus:outline-none text-stone-700 font-bold" step="any">
                                     </td>
-                                    <td class="p-1.5 text-right font-mono bg-emerald-50/10">
-                                        <input type="number" x-model.number="goal.extraInflow" @change="saveGoalsData()" class="w-full text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-emerald-500 focus:bg-white p-0.5 rounded focus:outline-none text-emerald-700 text-xs font-bold" step="any">
+                                    <td class="p-2 text-right font-mono bg-emerald-50/10">
+                                        <input type="number" x-model.number="goal.extraInflow" @change="saveGoalsData()" class="w-full text-right bg-transparent border-b border-transparent hover:border-stone-300 focus:border-emerald-500 focus:bg-white p-1 rounded focus:outline-none text-emerald-700 font-bold" step="any">
                                     </td>
-                                    <td class="p-1.5 text-center bg-teal-50/20 align-middle">
-                                        <span class="text-teal-700 font-bold text-[11px] leading-tight block" x-text="calcGoalDurationText(goal)"></span>
+                                    <td class="p-2 text-center bg-teal-50/20 align-middle">
+                                        <span class="text-teal-700 font-bold text-sm leading-tight block" x-text="calcGoalDurationText(goal)"></span>
                                     </td>
-                                    <td class="p-1.5 text-right font-mono font-bold text-forest-700 bg-appleGreen-50/30 text-xs">
+                                    <td class="p-2 text-right font-mono font-bold text-forest-700 bg-appleGreen-50/30">
                                         $<span x-text="Number(goal.targetAmount || 0).toFixed(0)">0</span>
                                     </td>
-                                    <td class="p-1.5 text-right no-print align-middle">
-                                        <button @click="deleteGoalItem(index)" class="text-stone-400 hover:text-red-500 p-1"><i class="fas fa-trash-alt text-xs"></i></button>
+                                    <td class="p-2 text-right no-print align-middle">
+                                        <button @click="deleteGoalItem(index)" class="text-stone-400 hover:text-red-500 p-2"><i class="fas fa-trash-alt"></i></button>
                                     </td>
                                 </tr>
                             </template>
                             <tr x-show="planGoals.length === 0">
-                                <td colspan="7" class="text-center py-6 text-stone-400 text-xs">目前還沒有規劃任何儲蓄目標。🌿</td>
+                                <td colspan="7" class="text-center py-5 text-stone-400 text-sm">目前還沒有規劃任何儲蓄目標。🌿</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <div class="border-t border-dashed border-stone-200 pt-4 mt-4">
-                    <label class="block font-bold text-teal-800 mb-2 text-sm">🎯 理財規劃專屬備註 / 靈感手札</label>
-                    <textarea x-model="planningNote" @input="savePlanningNotes()" placeholder="喺度詳細記錄各個目標嘅資金來源、幾時會有特別花紅調動...（自動儲存）" rows="4" class="w-full p-3 border border-stone-200 bg-stone-50 rounded-xl focus:outline-none focus:border-teal-600 text-sm shadow-inner"></textarea>
+                <div class="border-t border-dashed border-stone-200 pt-3 mt-4">
+                    <label class="block font-bold text-teal-800 mb-2 flex items-center text-base">
+                        <span class="mr-1">🎯</span>理財規劃專屬備註 / 靈感手札
+                    </label>
+                    <textarea x-model="planningNote" @input="savePlanningNotes()" placeholder="喺度詳細記錄各個目標嘅資金來源、策略或動力備忘..." rows="3" class="w-full p-3 border-2 border-stone-200 bg-stone-50 rounded-xl focus:outline-none focus:border-teal-600 shadow-inner text-base"></textarea>
                 </div>
             </div>
         </div>
